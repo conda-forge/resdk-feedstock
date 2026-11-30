@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: resdk
-  version: "22.2.3"
+  version: "23.0.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/resdk-${{ version }}.tar.gz
-  sha256: 6f733082e1cfe7612f75b4bb23185eeff75877144ed880227fe22688318ae387
+  sha256: 0b97dd639b0e1c8583dfd4ad1fa776e71bcf26854c6188f4bd5608d31163f13e
 
 build:
   number: 0
@@ -55,7 +55,9 @@ tests:
       imports:
         - resdk
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version: 
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Resolwe SDK for Python
